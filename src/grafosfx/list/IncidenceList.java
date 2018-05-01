@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 import javafx.scene.text.Text;
 
 import java.util.*;
@@ -59,8 +60,8 @@ public class IncidenceList {
         if(start != null && end != null) {
             start.setBeenDiscovered(true);
             start.setDepth(0);
-            ((Rectangle)((StackPane)start.getView()).getChildren().get(0)).setStroke(Color.BLACK);
-            ((Rectangle)((StackPane)start.getView()).getChildren().get(0)).setFill(Color.BLACK);
+            ((Shape)((StackPane)start.getView()).getChildren().get(0)).setStroke(Color.BLACK);
+            ((Shape)((StackPane)start.getView()).getChildren().get(0)).setFill(Color.BLACK);
             ((Text)((StackPane)start.getView()).getChildren().get(1)).setFill(Color.WHITE);
             ((Text)((StackPane)start.getView()).getChildren().get(1)).setText(start.getVerticeID() + "(0)");
 
@@ -74,16 +75,16 @@ public class IncidenceList {
             incidentsVertices.addAll(start.getVerticeParents());
 
             for(Vertice vertice : incidentsVertices) {
-                ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.GRAY);
-                ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.GRAY);
+                ((Shape)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.GRAY);
+                ((Shape)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.GRAY);
                 ((Text)((StackPane)vertice.getView()).getChildren().get(1)).setFill(Color.WHITE);
                 ((Text)((StackPane)vertice.getView()).getChildren().get(1)).setText(vertice.getVerticeID() + "(1)");
                 vertice.setDepth(1);
                 qList.addLast(vertice);
 
                 if(vertice.equals(end)){
-                    ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.PURPLE);
-                    ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.PURPLE);
+                    ((Shape)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.PURPLE);
+                    ((Shape)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.PURPLE);
 
                     ObjectManager.getInstance().getLabel(Label.LABEL_FINAL_DISTANCE).setText("1");
                     ObjectManager.getInstance().getLabel(Label.LABEL_Q).setText("-");
@@ -127,8 +128,8 @@ public class IncidenceList {
                                             );
                                         }
 
-                                        ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.BLACK);
-                                        ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.BLACK);
+                                        ((Shape)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.BLACK);
+                                        ((Shape)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.BLACK);
                                         ((Text)((StackPane)vertice.getView()).getChildren().get(1)).setFill(Color.WHITE);
                                         if(vertice.getDepth() == 0) {
                                             depth.getAndIncrement();
@@ -152,8 +153,8 @@ public class IncidenceList {
 
                                         for(Vertice v : incidents) {
                                             if(!v.hasBeenDiscovered()){
-                                                ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setStroke(Color.GRAY);
-                                                ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setFill(Color.GRAY);
+                                                ((Shape)((StackPane)v.getView()).getChildren().get(0)).setStroke(Color.GRAY);
+                                                ((Shape)((StackPane)v.getView()).getChildren().get(0)).setFill(Color.GRAY);
                                                 ((Text)((StackPane)v.getView()).getChildren().get(1)).setFill(Color.WHITE);
                                                 ((Text)((StackPane)v.getView()).getChildren().get(1)).setText(v.getVerticeID() + "(" +
                                                         depth.get() + ")");
@@ -174,8 +175,8 @@ public class IncidenceList {
                                                     ObjectManager.getInstance().getLabel(Label.LABEL_FINAL_DISTANCE).setText(
                                                             Integer.toString(depth.get())
                                                     );
-                                                    ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setStroke(Color.PURPLE);
-                                                    ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setFill(Color.PURPLE);
+                                                    ((Shape)((StackPane)v.getView()).getChildren().get(0)).setStroke(Color.PURPLE);
+                                                    ((Shape)((StackPane)v.getView()).getChildren().get(0)).setFill(Color.PURPLE);
                                                     ((Text)((StackPane)v.getView()).getChildren().get(1)).setText(v.getVerticeID() + "(" +
                                                             depth.get() + ")");
                                                     v.setBeenDiscovered(true);

@@ -1,6 +1,7 @@
 package grafosfx.object;
 
 import grafosfx.model.CellType;
+import grafosfx.model.CircleVertice;
 import grafosfx.model.RectangleVertice;
 import grafosfx.model.TriangleVertice;
 
@@ -104,6 +105,10 @@ public class Model {
                 addVertice(triangleVertice);
                 break;
 
+            case CIRCLE:
+                CircleVertice circleVertice = new CircleVertice(id);
+                addVertice(circleVertice);
+                break;
             default:
                 throw new UnsupportedOperationException("Unsupported type: " + type);
         }

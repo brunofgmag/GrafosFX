@@ -1,13 +1,19 @@
 package grafosfx.gesture;
 
+import grafosfx.model.CircleVertice;
 import grafosfx.model.RectangleVertice;
+import grafosfx.model.TriangleVertice;
 import grafosfx.object.Graph;
+import grafosfx.object.Vertice;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 
 public class MouseGestures {
     private final DragContext dragContext = new DragContext();
@@ -60,14 +66,12 @@ public class MouseGestures {
         if(!isDragging){
             Node node = (Node) event.getSource();
 
-            if(node instanceof RectangleVertice) {
-                if(graph.getModel().getStartVertice() == null) {
-                    graph.getModel().setStartVertice(graph.getModel().getVertice(((RectangleVertice) node).getVerticeID()));
-                    ((Rectangle)((StackPane)((RectangleVertice) node).getView()).getChildren().get(0)).setStroke(Color.RED);
-                } else if(graph.getModel().getStopVertice() == null) {
-                    graph.getModel().setStopVertice(graph.getModel().getVertice(((RectangleVertice) node).getVerticeID()));
-                    ((Rectangle)((StackPane)((RectangleVertice) node).getView()).getChildren().get(0)).setStroke(Color.PURPLE);
-                }
+            if(graph.getModel().getStartVertice() == null) {
+                graph.getModel().setStartVertice(graph.getModel().getVertice(((Vertice) node).getVerticeID()));
+                ((Shape)((StackPane)((Vertice) node).getView()).getChildren().get(0)).setStroke(Color.RED);
+            } else if(graph.getModel().getStopVertice() == null) {
+                graph.getModel().setStopVertice(graph.getModel().getVertice(((Vertice) node).getVerticeID()));
+                ((Shape)((StackPane)((Vertice) node).getView()).getChildren().get(0)).setStroke(Color.PURPLE);
             }
         }
 

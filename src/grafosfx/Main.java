@@ -116,7 +116,7 @@ public class Main extends Application {
 
         try(BufferedReader br = new BufferedReader(new FileReader("vertices.txt"))) {
             for(String line; (line = br.readLine()) != null; ) {
-                model.addVertice(line, CellType.RECTANGLE);
+                model.addVertice(line, CellType.CIRCLE);
             }
         } catch (IOException e) {
             e.printStackTrace();
