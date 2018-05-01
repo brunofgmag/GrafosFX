@@ -36,19 +36,15 @@ public class ZoomableScrollPane extends ScrollPane {
     }
 
     public void zoomTo(double scaleValue) {
-
         this.scaleValue = scaleValue;
 
         scaleTransform.setX(scaleValue);
         scaleTransform.setY(scaleValue);
-
     }
 
     public void zoomActual() {
-
         scaleValue = 1;
         zoomTo(scaleValue);
-
     }
 
     public void zoomOut() {
@@ -62,7 +58,6 @@ public class ZoomableScrollPane extends ScrollPane {
     }
 
     public void zoomIn() {
-
         scaleValue += delta;
 
         if (Double.compare(scaleValue, 10) > 0) {
@@ -70,7 +65,6 @@ public class ZoomableScrollPane extends ScrollPane {
         }
 
         zoomTo(scaleValue);
-
     }
 
     /**
@@ -80,7 +74,6 @@ public class ZoomableScrollPane extends ScrollPane {
      *            zoom if this parameter is true.
      */
     public void zoomToFit(boolean minimizeOnly) {
-
         double scaleX = getViewportBounds().getWidth() / getContent().getBoundsInLocal().getWidth();
         double scaleY = getViewportBounds().getHeight() / getContent().getBoundsInLocal().getHeight();
 
@@ -104,7 +97,6 @@ public class ZoomableScrollPane extends ScrollPane {
 
         // apply zoom
         zoomTo(scale);
-
     }
 
     private class ZoomHandler implements EventHandler<ScrollEvent> {
@@ -113,7 +105,6 @@ public class ZoomableScrollPane extends ScrollPane {
         public void handle(ScrollEvent scrollEvent) {
             // if (scrollEvent.isControlDown())
             {
-
                 if (scrollEvent.getDeltaY() < 0) {
                     scaleValue -= delta;
                 } else {

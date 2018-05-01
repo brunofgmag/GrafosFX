@@ -146,10 +146,12 @@ public class IncidenceList {
                                         incidents.addAll(vertice.getVerticeChildrens());
                                         incidents.addAll(vertice.getVerticeParents());
 
+                                        if(incidents.size() > 0 && !allVerticesDiscovered(incidents)) {
+                                            depth.getAndIncrement();
+                                        }
+
                                         for(Vertice v : incidents) {
                                             if(!v.hasBeenDiscovered()){
-                                                depth.getAndIncrement();
-
                                                 ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setStroke(Color.GRAY);
                                                 ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setFill(Color.GRAY);
                                                 ((Text)((StackPane)v.getView()).getChildren().get(1)).setFill(Color.WHITE);
@@ -200,6 +202,16 @@ public class IncidenceList {
                 }
             })).start();
         }
+    }
+
+    private boolean allVerticesDiscovered(List<Vertice> incidents) {
+        for(Vertice vertice : incidents) {
+            if(!vertice.hasBeenDiscovered()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void setContinueButton(Button continueButton) {

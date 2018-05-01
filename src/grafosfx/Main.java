@@ -24,6 +24,11 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
 public class Main extends Application {
     Graph graph = new Graph();
 
@@ -109,26 +114,22 @@ public class Main extends Application {
 
         graph.beginUpdate();
 
-        model.addVertice("A", CellType.RECTANGLE);
-        model.addVertice("B", CellType.RECTANGLE);
-        model.addVertice("C", CellType.RECTANGLE);
-        model.addVertice("D", CellType.RECTANGLE);
-        model.addVertice("E", CellType.RECTANGLE);
-        model.addVertice("F", CellType.RECTANGLE);
-        model.addVertice("G", CellType.RECTANGLE);
+        try(BufferedReader br = new BufferedReader(new FileReader("vertices.txt"))) {
+            for(String line; (line = br.readLine()) != null; ) {
+                model.addVertice(line, CellType.RECTANGLE);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-        model.addEdge("A", "B");
-        model.addEdge("A", "C");
-        model.addEdge("B", "C");
-        model.addEdge("B", "E");
-        model.addEdge("D", "F");
-        model.addEdge("D", "G");
-        model.addEdge("G", "A");
-        model.addEdge("F", "B");
-        model.addEdge("A", "E");
-        model.addEdge("E", "F");
-        model.addEdge("F", "G");
-        model.addEdge("E", "G");
+        try(BufferedReader br = new BufferedReader(new FileReader("edges.txt"))) {
+            for(String line; (line = br.readLine()) != null; ) {
+                String[] vertices = line.split(";");
+                model.addEdge(vertices[0], vertices[1]);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         IncidenceList.getInstance().addVertice(model.getVertice("A"), new ListNode(model.getVertice("A")));
         IncidenceList.getInstance().addVertice(model.getVertice("B"), new ListNode(model.getVertice("B")));
