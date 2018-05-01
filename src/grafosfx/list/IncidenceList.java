@@ -7,8 +7,6 @@ import grafosfx.object.Graph;
 import grafosfx.object.ListNode;
 import grafosfx.object.Vertice;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -21,11 +19,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class IncidenceList {
     private static IncidenceList instancia;
     private Map<Vertice, ListNode> incidenceList = new HashMap<>();
-    private Queue<Vertice> qList = new PriorityQueue<>(100, (o1, o2) -> {
-        if (o1.getVerticeID().compareTo(o2.getVerticeID()) < 0) return -1;
-        if (o1.getVerticeID().compareTo(o2.getVerticeID()) > 0) return 1;
-        return 0;
-    });
+    private ArrayDeque<Vertice> qList = new ArrayDeque<>();
     private boolean continueBFS;
     private Button continueButton;
 
@@ -85,9 +79,12 @@ public class IncidenceList {
                 ((Text)((StackPane)vertice.getView()).getChildren().get(1)).setFill(Color.WHITE);
                 ((Text)((StackPane)vertice.getView()).getChildren().get(1)).setText(vertice.getVerticeID() + "(1)");
                 vertice.setDepth(1);
-                qList.add(vertice);
+                qList.addLast(vertice);
 
                 if(vertice.equals(end)){
+                    ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setStroke(Color.PURPLE);
+                    ((Rectangle)((StackPane)vertice.getView()).getChildren().get(0)).setFill(Color.PURPLE);
+
                     ObjectManager.getInstance().getLabel(Label.LABEL_FINAL_DISTANCE).setText("1");
                     ObjectManager.getInstance().getLabel(Label.LABEL_Q).setText("-");
                     return;
@@ -119,7 +116,7 @@ public class IncidenceList {
                                             return;
                                         }
 
-                                        Vertice vertice = qList.remove();
+                                        Vertice vertice = qList.poll();
 
                                         ObjectManager.getInstance().getLabel(Label.LABEL_Q).setText("");
 
@@ -160,12 +157,23 @@ public class IncidenceList {
                                                         depth.get() + ")");
                                                 v.setDepth(depth.get());
 
-                                                qList.add(v);
+                                                qList.addLast(v);
+
+                                                ObjectManager.getInstance().getLabel(Label.LABEL_Q).setText("");
+
+                                                for(Vertice ve : qList) {
+                                                    ObjectManager.getInstance().getLabel(Label.LABEL_Q).setText(
+                                                            ObjectManager.getInstance().getLabel(Label.LABEL_Q).getText() + " " +
+                                                                    ve.getVerticeID()
+                                                    );
+                                                }
 
                                                 if(v.equals(end)){
                                                     ObjectManager.getInstance().getLabel(Label.LABEL_FINAL_DISTANCE).setText(
                                                             Integer.toString(depth.get())
                                                     );
+                                                    ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setStroke(Color.PURPLE);
+                                                    ((Rectangle)((StackPane)v.getView()).getChildren().get(0)).setFill(Color.PURPLE);
                                                     ((Text)((StackPane)v.getView()).getChildren().get(1)).setText(v.getVerticeID() + "(" +
                                                             depth.get() + ")");
                                                     v.setBeenDiscovered(true);
