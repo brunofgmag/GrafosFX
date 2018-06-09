@@ -5,6 +5,8 @@ import grafosfx.view.VerticeLayer;
 import grafosfx.view.ZoomableScrollPane;
 import javafx.scene.Group;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
 public class Graph {
@@ -12,12 +14,6 @@ public class Graph {
     private Group canvas;
     private ZoomableScrollPane scrollPane;
     private MouseGestures mouseGestures;
-
-    /**
-     * the pane wrapper is necessary or else the scrollpane would always align
-     * the top-most and left-most child to the top and left eg when you drag the
-     * top child down, the entire scrollpane would move down
-     */
     private VerticeLayer verticeLayer;
 
     public Graph() {
@@ -53,15 +49,18 @@ public class Graph {
     }
 
     public void endUpdate() {
-        // add components to graph pane
+        Image img = new Image("file:maze.png");
+
+        ImageView imgView = new ImageView(img);
+
+        getVerticeLayer().getChildren().add(imgView);
+
         getVerticeLayer().getChildren().addAll(model.getAddedEdges());
         getVerticeLayer().getChildren().addAll(model.getAddedVertices());
 
-        // remove components from graph pane
         getVerticeLayer().getChildren().removeAll(model.getRemovedVertices());
         getVerticeLayer().getChildren().removeAll(model.getRemovedEdges());
 
-        // enable dragging of cells
         for (Vertice vertice : model.getAddedVertices()) {
             mouseGestures.makeDraggable(vertice);
         }

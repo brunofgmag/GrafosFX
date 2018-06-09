@@ -1,0 +1,17 @@
+A;B
+B;C
+C;D
+E;A
+E;F
+F;B
+F;G
+G;C
+G;H
+H;D
+I;E
+I;J
+J;F
+J;K
+K;G
+K;L
+L;H

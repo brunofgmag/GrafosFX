@@ -1,8 +1,5 @@
 package grafosfx.gesture;
 
-import grafosfx.model.CircleVertice;
-import grafosfx.model.RectangleVertice;
-import grafosfx.model.TriangleVertice;
 import grafosfx.object.Graph;
 import grafosfx.object.Vertice;
 import javafx.event.EventHandler;
@@ -10,9 +7,6 @@ import javafx.scene.Node;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Polygon;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 
 public class MouseGestures {

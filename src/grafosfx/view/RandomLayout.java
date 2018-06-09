@@ -18,8 +18,16 @@ public class RandomLayout extends Layout {
         List<Vertice> verticeList = graph.getModel().getAllVertices();
 
         for (Vertice vertice : verticeList) {
-            double x = rnd.nextDouble() * 500;
-            double y = rnd.nextDouble() * 500;
+            double x;
+            double y;
+
+            if(vertice.getX() == null || vertice.getY() == null) {
+                x = rnd.nextDouble() * 500;
+                y = rnd.nextDouble() * 500;
+            } else {
+                x = vertice.getX();
+                y = vertice.getY();
+            }
 
             vertice.relocate(x, y);
         }

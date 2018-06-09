@@ -114,6 +114,27 @@ public class Model {
         }
     }
 
+    public void addVertice(String id, Integer x, Integer y, CellType type) {
+        switch (type) {
+            case RECTANGLE:
+                RectangleVertice rectangleVertice = new RectangleVertice(id, x, y);
+                addVertice(rectangleVertice);
+                break;
+
+            case TRIANGLE:
+                TriangleVertice triangleVertice = new TriangleVertice(id, x, y);
+                addVertice(triangleVertice);
+                break;
+
+            case CIRCLE:
+                CircleVertice circleVertice = new CircleVertice(id, x, y);
+                addVertice(circleVertice);
+                break;
+            default:
+                throw new UnsupportedOperationException("Unsupported type: " + type);
+        }
+    }
+
     private void addVertice(Vertice vertice) {
         addedVertices.add(vertice);
         verticesMap.put(vertice.getVerticeID(), vertice);
@@ -135,7 +156,7 @@ public class Model {
     public void attachOrphansToGraphParent(List<Vertice> verticeList) {
         for(Vertice vertice: verticeList) {
             if(vertice.getVerticeParents().size() == 0) {
-                graphParent.addVerticeChild( vertice);
+                graphParent.addVerticeChild(vertice);
             }
         }
 

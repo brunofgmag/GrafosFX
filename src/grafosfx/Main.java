@@ -86,16 +86,16 @@ public class Main extends Application {
 
         vBox.getChildren().addAll(topLabel, root, qHBox, valueHBox, startButton, continueButton);
 
-        Scene scene = new Scene(vBox, 1024, 768);
+        Scene scene = new Scene(vBox, 800, 600);
         scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 
-        root.setPrefWidth(1024);
-        root.setPrefHeight(758);
+        root.setPrefWidth(800);
+        root.setPrefHeight(600);
 
         Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
 
-        primaryStage.setWidth(1024);
-        primaryStage.setHeight(768);
+        primaryStage.setWidth(800);
+        primaryStage.setHeight(600);
         primaryStage.setX((primaryScreenBounds.getWidth() - primaryStage.getWidth()) / 2);
         primaryStage.setY((primaryScreenBounds.getHeight() - primaryStage.getHeight()) / 2);
         primaryStage.setScene(scene);
@@ -116,7 +116,12 @@ public class Main extends Application {
 
         try(BufferedReader br = new BufferedReader(new FileReader("vertices.txt"))) {
             for(String line; (line = br.readLine()) != null; ) {
-                model.addVertice(line, CellType.CIRCLE);
+                String[] splitedLine = line.split(";");
+                if(splitedLine.length <= 1) {
+                    model.addVertice(line, CellType.CIRCLE);
+                } else {
+                    model.addVertice(splitedLine[0], Integer.valueOf(splitedLine[1]), Integer.valueOf(splitedLine[2]), CellType.CIRCLE);
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -130,14 +135,6 @@ public class Main extends Application {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
-        IncidenceList.getInstance().addVertice(model.getVertice("A"), new ListNode(model.getVertice("A")));
-        IncidenceList.getInstance().addVertice(model.getVertice("B"), new ListNode(model.getVertice("B")));
-        IncidenceList.getInstance().addVertice(model.getVertice("C"), new ListNode(model.getVertice("C")));
-        IncidenceList.getInstance().addVertice(model.getVertice("D"), new ListNode(model.getVertice("D")));
-        IncidenceList.getInstance().addVertice(model.getVertice("E"), new ListNode(model.getVertice("E")));
-        IncidenceList.getInstance().addVertice(model.getVertice("F"), new ListNode(model.getVertice("F")));
-        IncidenceList.getInstance().addVertice(model.getVertice("G"), new ListNode(model.getVertice("G")));
 
         graph.endUpdate();
 

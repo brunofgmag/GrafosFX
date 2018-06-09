@@ -20,4 +20,18 @@ public class RectangleVertice extends Vertice {
 
         setView(pane);
     }
+
+    public RectangleVertice(String id, Integer x, Integer y) {
+        super(id, x, y);
+
+        Rectangle view = new Rectangle(50,50);
+
+        view.setStroke(Color.DODGERBLUE);
+        view.setFill(Color.DODGERBLUE);
+
+        StackPane pane = new StackPane();
+        pane.getChildren().addAll(view, new Text(id));
+
+        setView(pane);
+    }
 }
