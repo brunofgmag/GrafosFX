@@ -1,0 +1,11 @@
+# Build output
+dist/
+target/
+*.class
+
+# IntelliJ
+.idea/
+out/
+
+# AI
+.claude/
